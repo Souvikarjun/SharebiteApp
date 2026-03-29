@@ -1,0 +1,7 @@
+
+> sharebiteapp-backend@1.0.0 start
+> tsx src/server.ts
+
+SharebiteApp backend running on http://0.0.0.0:4000
+Terminate batch job (Y/N)? 
+^C

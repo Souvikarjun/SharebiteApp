@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String          @id @default(cuid())
+  email               String          @unique
+  password            String
+  name                String
+  role                String          @default("DONOR")
+  phoneNumber         String?
+  address             String?
+  city                String?
+  state               String?
+  district            String?
+  pincode             String?
+  latitude            Float?
+  longitude           Float?
+  imageUrl            String?
+  donorType           String?
+  isVerified          Boolean         @default(false)
+  verificationDoc     String?
+  strikeCount         Int             @default(0)
+  suspensionExpiresAt DateTime?
+  isLicenseSuspended  Boolean         @default(false)
+  isAvailable         Boolean         @default(true)
+  rating              Float           @default(5)
+  totalDeliveries     Int             @default(0)
+  karmaPoints         Int             @default(0)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  donations           FoodDonation[]  @relation("DonorDonations")
+  requests            PickupRequest[] @relation("NgoRequests")
+  riderTasks          PickupRequest[] @relation("RiderTasks")
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+}
+
+model FoodDonation {
+  id              String         @id @default(cuid())
+  title           String
+  description     String
+  quantity        Int
+  weight          Float          @default(0)
+  category        String
+  expiryTime      DateTime
+  pickupStartTime DateTime
+  pickupEndTime   DateTime
+  pickupLocation  String
+  city            String
+  state           String?
+  district        String?
+  pincode         String?
+  latitude        Float?
+  longitude       Float?
+  imageUrl        String?
+  status          String         @default("AVAILABLE")
+  donorId         String
+  donor           User           @relation("DonorDonations", fields: [donorId], references: [id], onDelete: Cascade)
+  requests        PickupRequest[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model PickupRequest {
+  id               String        @id @default(cuid())
+  message          String?
+  status           String        @default("PENDING")
+  step             Int           @default(1)
+  handoverPin      String?
+  deliveryImageUrl String?
+  riderId          String?
+  rider            User?         @relation("RiderTasks", fields: [riderId], references: [id])
+  pickedUpAt       DateTime?
+  completedAt      DateTime?
+  ngoId            String
+  ngo              User          @relation("NgoRequests", fields: [ngoId], references: [id], onDelete: Cascade)
+  donationId       String
+  donation         FoodDonation  @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@unique([ngoId, donationId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  link      String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  details   String?
+  adminId   String
+  admin     User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}

@@ -8,7 +8,10 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "backend:dev": "npm --prefix ./backend run dev",
+    "backend:start": "npm --prefix ./backend run start",
+    "backend:db:seed": "npm --prefix ./backend run db:seed"
   },
   "dependencies": {
     "@react-navigation/bottom-tabs": "^7.15.5",
@@ -22,6 +25,7 @@
     "expo-image": "55.0.7-canary-20260328-bdc6273",
     "expo-linking": "55.0.10-canary-20260328-bdc6273",
     "expo-router": "55.0.9-canary-20260328-bdc6273",
+    "expo-secure-store": "55.0.10-canary-20260328-bdc6273",
     "expo-splash-screen": "55.0.14-canary-20260328-bdc6273",
     "expo-status-bar": "55.0.5-canary-20260328-bdc6273",
     "expo-symbols": "55.0.6-canary-20260328-bdc6273",
